@@ -1,0 +1,383 @@
+.prism-dodecahedron-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #f5f5f5;
+  background: radial-gradient(
+      circle at top,
+      rgba(255, 255, 255, 0.035),
+      transparent 34%
+    ),
+    #070707;
+}
+
+.prism-dodecahedron-canvas-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.prism-dodecahedron-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.prism-dodecahedron-debug-gui {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+}
+
+.prism-dodecahedron-debug-gui .lil-gui {
+  --background-color: rgba(14, 14, 14, 0.84);
+  --widget-color: rgba(255, 255, 255, 0.08);
+  --widget-border-color: rgba(255, 255, 255, 0.08);
+  --focus-color: rgba(255, 215, 0, 0.26);
+  --hover-color: rgba(255, 215, 0, 0.12);
+  --text-color: #f5f5f5;
+  --title-background-color: rgba(255, 215, 0, 0.12);
+  --number-color: #ffe58a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+}
+
+.prism-dodecahedron-overlay {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+
+.prism-dodecahedron-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.prism-dodecahedron-kicker {
+  margin: 0 0 0.55rem;
+  color: #f4d35e;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.prism-dodecahedron-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.prism-dodecahedron-subtitle {
+  margin: 0.9rem 0 0;
+  max-width: 34rem;
+  color: rgba(245, 245, 245, 0.72);
+  line-height: 1.7;
+}
+
+.prism-dodecahedron-links {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.prism-dodecahedron-link,
+.prism-dodecahedron-state {
+  min-height: 42px;
+  padding: 0.8rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 245, 245, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5f5f5;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.prism-dodecahedron-link:hover,
+.prism-dodecahedron-state:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 215, 0, 0.45);
+  background: rgba(255, 215, 0, 0.08);
+}
+
+.prism-dodecahedron-panel {
+  align-self: flex-start;
+  max-width: 480px;
+  padding: 1rem;
+  border-radius: 24px;
+  border: 1px solid rgba(245, 245, 245, 0.12);
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.02)
+    ),
+    rgba(20, 20, 20, 0.78);
+  backdrop-filter: blur(18px);
+}
+
+.prism-dodecahedron-motion-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  width: min(360px, calc(100vw - 2rem));
+  padding: 1rem;
+  border-radius: 24px;
+  border: 1px solid rgba(245, 245, 245, 0.12);
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.02)
+    ),
+    rgba(14, 14, 14, 0.82);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+}
+
+.prism-dodecahedron-panel h2 {
+  margin: 0 0 0.8rem;
+  font-size: 0.96rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.prism-dodecahedron-motion-panel h2 {
+  margin: 0 0 0.8rem;
+  font-size: 0.96rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.prism-dodecahedron-panel p {
+  margin: 0;
+  color: rgba(245, 245, 245, 0.72);
+  line-height: 1.7;
+}
+
+.prism-dodecahedron-motion-panel p {
+  margin: 0;
+  color: rgba(245, 245, 245, 0.7);
+  line-height: 1.6;
+}
+
+.prism-dodecahedron-hint {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: rgba(245, 245, 245, 0.56);
+}
+
+.prism-dodecahedron-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.prism-dodecahedron-presets {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.prism-dodecahedron-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(245, 245, 245, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f5f5;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.prism-dodecahedron-preset:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 215, 0, 0.34);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.prism-dodecahedron-preset.is-active {
+  border-color: rgba(255, 215, 0, 0.5);
+  background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 215, 0, 0.08)
+    ),
+    rgba(255, 255, 255, 0.04);
+}
+
+.prism-dodecahedron-look-copy {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: rgba(245, 245, 245, 0.58);
+}
+
+.prism-dodecahedron-look-copy strong {
+  color: rgba(255, 245, 197, 0.96);
+}
+
+.prism-dodecahedron-tuning {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+  margin-top: 1.2rem;
+}
+
+.prism-dodecahedron-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.prism-dodecahedron-control span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: rgba(245, 245, 245, 0.76);
+}
+
+.prism-dodecahedron-control strong {
+  font-size: 0.78rem;
+  color: rgba(255, 245, 197, 0.92);
+}
+
+.prism-dodecahedron-control input[type="range"] {
+  width: 100%;
+  accent-color: #ffd700;
+}
+
+.prism-dodecahedron-actions {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.prism-dodecahedron-motion-grid {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.1rem;
+}
+
+.prism-dodecahedron-motion-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.prism-dodecahedron-motion-control span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: rgba(245, 245, 245, 0.76);
+}
+
+.prism-dodecahedron-motion-control strong {
+  font-size: 0.78rem;
+  color: rgba(255, 245, 197, 0.92);
+}
+
+.prism-dodecahedron-motion-control input[type="range"] {
+  width: 100%;
+  accent-color: #ffd700;
+}
+
+.prism-dodecahedron-state.is-active {
+  border-color: rgba(255, 215, 0, 0.62);
+  background: linear-gradient(
+      135deg,
+      rgba(255, 215, 0, 0.26),
+      rgba(255, 215, 0, 0.08)
+    ),
+    rgba(255, 215, 0, 0.14);
+  color: #fff7cd;
+}
+
+.prism-dodecahedron-state small {
+  display: block;
+  margin-top: 0.18rem;
+  color: rgba(245, 245, 245, 0.68);
+  font-size: 0.72rem;
+}
+
+.prism-dodecahedron-preset small {
+  display: block;
+  margin-top: 0.18rem;
+  color: rgba(245, 245, 245, 0.68);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 760px) {
+  .prism-dodecahedron-debug-gui {
+    top: auto;
+    right: auto;
+    left: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .prism-dodecahedron-debug-gui .lil-gui {
+    max-width: min(320px, calc(100vw - 1.5rem));
+    max-height: 48vh;
+    overflow: auto;
+  }
+
+  .prism-dodecahedron-overlay {
+    padding: 1rem;
+  }
+
+  .prism-dodecahedron-header {
+    flex-direction: column;
+  }
+
+  .prism-dodecahedron-panel {
+    max-width: 100%;
+  }
+
+  .prism-dodecahedron-motion-panel {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: calc(100vw - 1.5rem);
+  }
+
+  .prism-dodecahedron-tuning {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-dodecahedron-link,
+  .prism-dodecahedron-state,
+  .prism-dodecahedron-preset {
+    transition: none;
+  }
+
+  .prism-dodecahedron-link:hover,
+  .prism-dodecahedron-state:hover,
+  .prism-dodecahedron-preset:hover {
+    transform: none;
+  }
+}

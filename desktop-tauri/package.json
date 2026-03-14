@@ -1,0 +1,17 @@
+{
+  "name": "anythingllm-sovereign-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PrismAI desktop wrapper with Prism branding and local-first defaults.",
+  "scripts": {
+    "prepare:core": "node ./scripts/prepare-core.mjs",
+    "sign:macos": "node ./scripts/sign-macos-app.mjs",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "dev": "npm run tauri:dev",
+    "build": "npm run tauri:build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^1.6.3"
+  }
+}
